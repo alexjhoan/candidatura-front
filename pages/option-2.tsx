@@ -3,7 +3,8 @@ import { Box, Typography, Card, CardContent, CircularProgress, Chip, Stack, Butt
 import { styled } from '@mui/material/styles'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAppContext } from '@/context/AppContext'
-import { fetchRoute2Questions, Route2Question } from '@/services/mockServices'
+import { apiGetQuestions } from '@/services/services'
+import { Route2Question } from '@/types/types'
 import { en } from '@/i18n/en'
 import { es } from '@/i18n/es'
 import { useRouter } from 'next/router'
@@ -60,12 +61,15 @@ export default function Option2Page() {
   const [selections, setSelections] = useState<Record<string, string>>({})
 
   useEffect(() => {
+    setTheme('dark')
     setProgress(60)
 
     const loadData = async () => {
       setLoading(true)
-      const res = await fetchRoute2Questions()
-      setQuestions(res)
+      const res = await apiGetQuestions()
+      if (res && res.body) {
+        setQuestions(res.body)
+      }
       setLoading(false)
     }
     loadData()

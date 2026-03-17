@@ -1,8 +1,7 @@
 import { authorizationLocal } from '@/utils/const'
 import { enqueueSnackbar } from 'notistack'
 
-// const apiLocal = process.env.NEXT_PUBLIC_API_LOCAL as string
-const apiLocal = 'https://connectiondance.com/cd-apis'
+const apiLocal = '/api'
 
 enum Method {
   POST = 'POST',
@@ -46,34 +45,15 @@ const bodyRequest = async (urlApi: string, method: Method, Authorization: string
 }
 
 // GETs
+export const apiGetQuestions = (): Promise<any> => {
+  return bodyRequest(`${apiLocal}/questions`, Method.GET, authorizationLocal)
+}
 
-export const apiGetVersionApp = () => {
-  return bodyRequest(`${apiLocal}/verify-version-app`, Method.GET, authorizationLocal)
-}
-export const apiGetUsers = () => {
-  return bodyRequest(`${apiLocal}/users`, Method.GET, authorizationLocal)
-}
-export const apiGetUserRoles = () => {
-  return bodyRequest(`${apiLocal}/user-roles`, Method.GET, authorizationLocal)
+export const apiGetSources = (): Promise<any> => {
+  return bodyRequest(`${apiLocal}/sources`, Method.GET, authorizationLocal)
 }
 
 // POSTs
-
-export const apiLoginUser = (data: any) => {
-  return bodyRequest(`${apiLocal}/login-user`, Method.POST, authorizationLocal, data)
-}
-export const apiCreateUser = (data: any) => {
-  return bodyRequest(`${apiLocal}/create-user`, Method.POST, authorizationLocal, data, true)
-}
-export const apiUpdateUser = (data: any) => {
-  return bodyRequest(`${apiLocal}/update-user`, Method.POST, authorizationLocal, data, true)
-}
-export const apiCreateUserRole = (data: any) => {
-  return bodyRequest(`${apiLocal}/create-user-role`, Method.POST, authorizationLocal, data)
-}
-
-// PATCHs
-
-export const apiUpdateUserRole = (data: any) => {
-  return bodyRequest(`${apiLocal}/update-user-role`, Method.PATCH, authorizationLocal, data)
+export const apiPostAnalysis = (): Promise<any> => {
+  return bodyRequest(`${apiLocal}/analysis`, Method.GET, authorizationLocal)
 }

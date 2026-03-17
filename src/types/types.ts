@@ -16,3 +16,28 @@ export interface contactUsTypes {
   message: string
   accept_policies: boolean
 }
+
+// Route 1 & 2 Specific Types
+export interface Route1Data {
+  id: string;
+  sourceType: 'website' | 'manual';
+  recommended?: boolean;
+}
+
+export interface Route2Question {
+  id: string;
+  questionKey: string;
+  descKey: string;
+  options: { id: string; labelKey: string }[];
+  multiple: boolean;
+}
+
+export interface AnalysisResult {
+  performanceGrade: {
+    score: number;
+    grade: string;
+  };
+  pageSize: string;
+  loadTime: string;
+  requests: number;
+}

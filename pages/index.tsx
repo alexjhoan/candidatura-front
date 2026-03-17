@@ -15,7 +15,8 @@ import {
 import { styled } from '@mui/material/styles'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAppContext } from '@/context/AppContext'
-import { fetchRoute1Data, Route1Data, simulateAnalysis, AnalysisResult } from '@/services/mockServices'
+import { apiPostAnalysis, apiGetSources } from '@/services/services'
+import { Route1Data, AnalysisResult } from '@/types/types'
 import { en } from '@/i18n/en'
 import { es } from '@/i18n/es'
 import LanguageIcon from '@mui/icons-material/Language'
@@ -110,8 +111,10 @@ export default function Option1Page() {
     if (view === 'SELECTION') {
       const loadData = async () => {
         setLoading(true)
-        const res = await fetchRoute1Data()
-        setData(res)
+        const res = await apiGetSources()
+        if (res && res.body) {
+          setData(res.body)
+        }
         setLoading(false)
       }
       loadData()
@@ -122,16 +125,25 @@ export default function Option1Page() {
     setSelectedOpt(item.id)
     if (item.sourceType === 'website') {
       setView('URL_INPUT')
+    } else {
+      Router.push('/option-2')
     }
-    // Handle manual input if needed, for now focusing on website flow
   }
 
   const handleStartAnalysis = async () => {
     if (!url) return
     setView('ANALYZING')
-    const result = await simulateAnalysis(url)
-    setAnalysisResult(result)
-    setView('RESULTS')
+    try {
+      const result = await apiPostAnalysis()
+      if (result && result.body) {
+        setAnalysisResult(result.body)
+        setView('RESULTS')
+      } else {
+        setView('URL_INPUT')
+      }
+    } catch (error) {
+      setView('URL_INPUT')
+    }
   }
 
   // Animation variants
