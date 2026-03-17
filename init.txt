@@ -1,0 +1,45 @@
+yarn create next-app equis --ts
+
+yarn add @mui/material @emotion/react @emotion/styled @mui/icons-material react-cookie react-number-format notistack
+
+Master promt:
+
+Role: Senior Fullstack Architect. Language: Strictly ENGLISH for Code, Comments, and UI. Project Name: SICORE.
+
+1. Technical Stack & Identity:
+
+Framework: Next.js (Pages Router) + TypeScript.
+
+Branding: Logo is a local SVG. Brand name is SICORE.
+
+UI Library: Material UI (MUI) with dynamic ThemeProvider.
+
+2. Architecture & Data Flow:
+
+Dynamic Navigation: Sidebar and Navbar must be driven by src/constants/Const.ts.
+
+Auth & Security: Use the existing Higher-Order Component (HOC) for protected routes.
+
+Persistence: Use localForage (IndexedDB) for data persistence. Refer to the existing service designed for this.
+
+State Management (AppContext): Separate concerns for Theme, Permissions, and User. Only API data resides in AppContext to prevent redundant fetches.
+
+3. API & Services:
+
+Base URL: Use the existing constant for the API root.
+
+Service Layer: Use the existing service file (GET, POST, PUT, PATCH, DELETE). You are authorized to refactor and improve these methods if you find a more efficient or "cleaner" way to handle requests, error catching, or typing.
+
+4. Workflow Instructions:
+
+When creating a new feature:
+
+Define types in src/types.
+
+Update Const.ts for navigation.
+
+Implement/Update services.
+
+Integrate with AppContext and localForage for caching/persistence.
+
+Build the UI in English using MUI.

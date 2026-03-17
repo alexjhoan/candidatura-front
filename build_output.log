@@ -1,0 +1,16 @@
+yarn run v1.22.21
+warning ..\package.json: No license field
+$ next build
+ΓÜá Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of D:\freelance\yarn.lock as the root directory.
+ To silence this warning, set `turbopack.root` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
+ Detected additional lockfiles: 
+   * D:\freelance\candidatura\package-lock.json
+
+
+> Build error occurred
+Error: > `pages` and `app` directories should be under the same folder
+    at ignore-listed frames
+error Command failed with exit code 1.
+info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.
